@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ديوان العطور - بخور - عطور - شيلان كشميري</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f8f4e9;
+            color: #2c3e50;
+        }
+
+        /* Header */
+        header {
+            background: #1a2c3e;
+            color: #d4af37;
+            padding: 1rem 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #d4af37;
+        }
+
+        .logo p {
+            font-size: 0.9rem;
+            color: #ecf0f1;
+            margin-top: -5px;
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .main-nav ul li a {
+            color: #ecf0f1;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 600;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .main-nav ul li a i {
+            font-size: 1.2rem;
+        }
+
+        .main-nav ul li a:hover,
+        .main-nav ul li a.active {
+            background: #d4af37;
+            color: #1a2c3e;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 2rem;
+            color: #d4af37;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #c0392b;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: bold;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Hero Section - الصفحة الرئيسية */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #1a2c3e 0%, #2c3e50 100%);
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #d4af37;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* الأقسام الرئيسية في الصفحة الرئيسية */
+        .main-categories {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            padding: 2rem 0 4rem;
+        }
+
+        .main-category-card {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .main-category-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 40px rgba(0,0,0,0.2);
+        }
+
+        .category-img {
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .category-info {
+            padding: 2rem;
+            text-align: center;
+            background: linear-gradient(to top, #1a2c3e, #2c3e50);
+            color: white;
+        }
+
+        .category-info h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #d4af37;
+        }
+
+        .category-info p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* صفحة المنتجات (للبخور - العطور - الشيلان) */
+        .page-header {
+            background: #1a2c3e;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+            border-radius: 0 0 50px 50px;
+        }
+
+        .page-header h2 {
+            font-size: 3rem;
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 1rem;
+            color: #ecf0f1;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .back-home:hover {
+            color: #d4af37;
+        }
+
+        .back-home i {
+            margin-left: 0.5rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0 4rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .product-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #1a2c3e;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #d4af37;
+            margin: 1rem 0;
+        }
+
+        .product-desc {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: #1a2c3e;
+            color: #d4af37;
+            border: none;
+            padding: 1rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .add-to-cart:hover {
+            background: #d4af37;
+            color: #1a2c3e;
+        }
+
+        /* سلة التسوق */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            left: -400px;
+            width: 380px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.2);
+            transition: left 0.3s;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.open {
+            left: 0;
+        }
+
+        .cart-header {
+            background: #1a2c3e;
+            color: #d4af37;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h3 {
+            font-size: 1.5rem;
+        }
+
+        .close-cart {
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            color: #1a2c3e;
+        }
+
+        .cart-item-price {
+            color: #d4af37;
+            font-weight: 600;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .quantity-btn {
+            background: #f0f0f0;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .remove-item {
+            color: #c0392b;
+            cursor: pointer;
+            margin-right: auto;
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 2px solid #eee;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: #d4af37;
+            color: #1a2c3e;
+            border: none;
+            padding: 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1999;
+            display: none;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a2c3e;
+            color: #d4af37;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .main-nav ul {
+                gap: 1rem;
+            }
+            
+            .main-categories {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <h1>ديوان العطور</h1>
+                <p>بخور - عطور - شيلان كشميري</p>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="active" id="homeLink"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="bakhoor.html" id="bakhoorLink"><i class="fas fa-fire"></i> بخور</a></li>
+                    <li><a href="perfumes.html" id="perfumesLink"><i class="fas fa-spray-can"></i> عطور</a></li>
+                    <li><a href="kashmiri.html" id="kashmiriLink"><i class="fas fa-feather"></i> شيلان كشميري</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- مكان عرض المحتوى حسب الصفحة -->
+    <div id="content-area"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2024 ديوان العطور - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <!-- سلة التسوق -->
+    <div class="overlay" id="overlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>سلة التسوق</h3>
+            <span class="close-cart" id="closeCart">&times;</span>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>المجموع:</span>
+                <span id="cartTotal">0 ريال</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">إتمام الشراء</button>
+        </div>
+    </div>
+
+    <script>
+        // بيانات المنتجات
+        const products = {
+            bakhoor: [
+                { id: 1, name: 'بخشور عود كمبودي', description: 'أجود أنواع العود الكمبودي الفاخر', price: 180, image: '7.jpeg' },
+                { id: 2, name: 'بخور عنبر خام', description: 'عنبر طبيعي فاخر من أفخر الأنواع', price: 220, image: '8.jpeg' },
+                { id: 3, name: 'بخور دهن العود', description: 'دهن عود معمول بطريقة تقليدية', price: 350, image: '9.jpeg' },
+                { id: 4, name: 'بخور لبان حوجري', description: 'لبان حوجري عماني فاخر', price: 120, image: '10.jpeg' },
+                { id: 5, name: 'بخور مسك أسود', description: 'مسك أسود مع عنبر فاخر', price: 280, image: '11.jpeg' },
+                { id: 6, name: 'بخشور ملكي', description: 'مزيج خاص من أفخر البخور', price: 420, image: '12.jpeg' }
+            ],
+            perfumes: [
+                { id: 7, name: 'عطر ملكي Oud Royal', description: 'مزيج فاخر من العود والعنبر', price: 350, image: 'https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                { id: 8, name: 'عطر مسك الليل', description: 'مسك أسود برائحة شرقية آسرة', price: 280, image: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                { id: 9, name: 'عطر الورد الدمشقي', description: 'ورد دمشقي طبيعي 100%', price: 220, image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                { id: 10, name: 'عطر العود الهندي', description: 'عود هندي أصيل', price: 450, image: 'https://images.unsplash.com/photo-1587017539504-67cfbddac569?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                { id: 11, name: 'عطر خشبي فاخر', description: 'مزيج من الأخشاب الفاخرة', price: 320, image: 'https://images.unsplash.com/photo-1619994403077-2fd0cf67d9b6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                { id: 12, name: 'عطر الياسمين', description: 'ياسمين شامي فاخر', price: 240, image: 'https://images.unsplash.com/photo-1592945403404-9c8c2c9a8f7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' }
+            ],
+            kashmiri: [
+                { id: 13, name: 'شيلان كشميري فاخر', description: 'سيلان كشميري درجة أولى ممتازة', price: 90, image: '1.jpeg' },
+                { id: 14, name: 'شيلان بالمسك الأسود', description: 'سيلان كشميري بمسك أسود فاخر', price: 120, image: '2.jpeg' },
+                { id: 15, name: 'شيلان بالعنبر', description: 'كشميري مع عنبر خام طبيعي', price: 150, image: '3.jpeg' },
+                { id: 16, name: 'شيلان العود', description: 'مزيج شيلان مع عود فاخر', price: 210, image: '4.jpeg' },
+                { id: 17, name: 'شيلان ملكي', description: 'أفخر أنواع الشيلان الكشميري', price: 250, image: '5.jpeg' },
+                { id: 18, name: 'شيلان وردي', description: 'كشميري برائحة الورد الجوري', price: 130, image: '6.jpeg' }
+            ]
+        };
+
+        // سلة التسوق
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // عناصر DOM
+        const contentArea = document.getElementById('content-area');
+        const cartIcon = document.getElementById('cartIcon');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const closeCart = document.getElementById('closeCart');
+        const overlay = document.getElementById('overlay');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const cartCount = document.getElementById('cartCount');
+        const navLinks = {
+            home: document.getElementById('homeLink'),
+            bakhoor: document.getElementById('bakhoorLink'),
+            perfumes: document.getElementById('perfumesLink'),
+            kashmiri: document.getElementById('kashmiriLink')
+        };
+
+        // دالة عرض الصفحة الرئيسية
+        function showHomePage() {
+            contentArea.innerHTML = `
+                <section class="hero">
+                    <div class="container">
+                        <h2>مرحباً بكم في ديوان العطور</h2>
+                        <p>أفخر أنواع البخور والعطور والشيلان الكشميري الفاخر</p>
+                    </div>
+                </section>
+                
+                <div class="container">
+                    <div class="main-categories">
+                        <a href="#bakhoor" class="main-category-card" onclick="showBakhoorPage(); return false;">
+                            <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1610632380989-680fe5ff8e7a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+                            <div class="category-info">
+                                <h3>بخور</h3>
+                                <p>أجود أنواع البخور والعود الفاخر</p>
+                            </div>
+                        </a>
+                        
+                        <a href="#perfumes" class="main-category-card" onclick="showPerfumesPage(); return false;">
+                            <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1594035910387-fea47794261f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+                            <div class="category-info">
+                                <h3>عطور</h3>
+                                <p>مجموعة فاخرة من أرقى العطور</p>
+                            </div>
+                        </a>
+                        
+                        <a href="#kashmiri" class="main-category-card" onclick="showKashmiriPage(); return false;">
+                            <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+                            <div class="category-info">
+                                <h3>شيلان كشميري</h3>
+                                <p>أفخر السيلان الكشميري لتعطير المنزل</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            `;
+            
+            // تحديث الروابط النشطة
+            updateActiveLink('home');
+        }
+
+        // دالة عرض صفحة البخور
+        function showBakhoorPage() {
+            contentArea.innerHTML = `
+                <div class="page-header">
+                    <div class="container">
+                        <h2>البخور الفاخر</h2>
+                        <p>أجود أنواع البخور والعود من أفخر المناشئ</p>
+                        <a href="#" class="back-home" onclick="showHomePage(); return false;">
+                            <i class="fas fa-arrow-right"></i> العودة للرئيسية
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="container">
+                    <div class="products-grid" id="bakhoor-products"></div>
+                </div>
+            `;
+            
+            const productsGrid = document.getElementById('bakhoor-products');
+            products.bakhoor.forEach(product => {
+                const productCard = createProductCard(product);
+                productsGrid.appendChild(productCard);
+            });
+            
+            updateActiveLink('bakhoor');
+        }
+
+        // دالة عرض صفحة العطور
+        function showPerfumesPage() {
+            contentArea.innerHTML = `
+                <div class="page-header">
+                    <div class="container">
+                        <h2>العطور الفاخرة</h2>
+                        <p>مجموعة راقية من أفخر العطور الشرقية والغربية</p>
+                        <a href="#" class="back-home" onclick="showHomePage(); return false;">
+                            <i class="fas fa-arrow-right"></i> العودة للرئيسية
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="container">
+                    <div class="products-grid" id="perfumes-products"></div>
+                </div>
+            `;
+            
+            const productsGrid = document.getElementById('perfumes-products');
+            products.perfumes.forEach(product => {
+                const productCard = createProductCard(product);
+                productsGrid.appendChild(productCard);
+            });
+            
+            updateActiveLink('perfumes');
+        }
+
+        // دالة عرض صفحة الشيلان الكشميري
+        function showKashmiriPage() {
+            contentArea.innerHTML = `
+                <div class="page-header">
+                    <div class="container">
+                        <h2>الشيلان الكشميري</h2>
+                        <p>أفخر أنواع الشيلان الكشميري الفاخر لتعطير المنزل</p>
+                        <a href="#" class="back-home" onclick="showHomePage(); return false;">
+                            <i class="fas fa-arrow-right"></i> العودة للرئيسية
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="container">
+                    <div class="products-grid" id="kashmiri-products"></div>
+                </div>
+            `;
+            
+            const productsGrid = document.getElementById('kashmiri-products');
+            products.kashmiri.forEach(product => {
+                const productCard = createProductCard(product);
+                productsGrid.appendChild(productCard);
+            });
+            
+            updateActiveLink('kashmiri');
+        }
+
+        // دالة إنشاء بطاقة منتج
+        function createProductCard(product) {
+            const div = document.createElement('div');
+            div.className = 'product-card';
+            div.innerHTML = `
+                <div class="product-img" style="background-image: url('${product.image}')"></div>
+                <div class="product-info">
+                    <h3>${product.name}</h3>
+                    <p class="product-desc">${product.description}</p>
+                    <div class="product-price">${product.price} ريال</div>
+                    <button class="add-to-cart" onclick="addToCart(${product.id})">
+                        <i class="fas fa-cart-plus"></i> أضف للسلة
+                    </button>
+                </div>
+            `;
+            return div;
+        }
+
+        // دالة إضافة للسلة
+        function addToCart(productId) {
+            let product = null;
+            for (const category in products) {
+                const found = products[category].find(p => p.id === productId);
+                if (found) {
+                    product = found;
+                    break;
+                }
+            }
+            
+            if (product) {
+                const existingItem = cart.find(item => item.id === productId);
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({ ...product, quantity: 1 });
+                }
+                
+                updateCart();
+                saveCart();
+                cartSidebar.classList.add('open');
+                overlay.classList.add('show');
+            }
+        }
+
+        // دالة تحديث السلة
+        function updateCart() {
+            cartItems.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; padding: 2rem;">السلة فارغة</p>';
+            } else {
+                cart.forEach(item => {
+                    total += item.price * item.quantity;
+                    
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.innerHTML = `
+                        <div class="cart-item-img" style="background-image: url('${item.image}')"></div>
+                        <div class="cart-item-details">
+                            <div class="cart-item-title">${item.name}</div>
+                            <div class="cart-item-price">${item.price} ريال</div>
+                            <div class="cart-item-quantity">
+                                <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                                <span>${item.quantity}</span>
+                                <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                                <i class="fas fa-trash remove-item" onclick="removeFromCart(${item.id})"></i>
+                            </div>
+                        </div>
+                    `;
+                    cartItems.appendChild(cartItem);
+                });
+            }
+
+            cartTotal.textContent = `${total} ريال`;
+            const count = cart.reduce((acc, item) => acc + item.quantity, 0);
+            cartCount.textContent = count;
+        }
+
+        // دالة تحديث الكمية
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCart();
+                    saveCart();
+                }
+            }
+        }
+
+        // دالة حذف من السلة
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+            saveCart();
+        }
+
+        // دالة حفظ السلة
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        // دالة تحديث الرابط النشط
+        function updateActiveLink(active) {
+            for (const [key, link] of Object.entries(navLinks)) {
+                if (key === active) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            }
+        }
+
+        // جعل الدوال عامة
+        window.showHomePage = showHomePage;
+        window.showBakhoorPage = showBakhoorPage;
+        window.showPerfumesPage = showPerfumesPage;
+        window.showKashmiriPage = showKashmiriPage;
+        window.addToCart = addToCart;
+        window.updateQuantity = updateQuantity;
+        window.removeFromCart = removeFromCart;
+
+        // Event Listeners
+        cartIcon.addEventListener('click', () => {
+            cartSidebar.classList.add('open');
+            overlay.classList.add('show');
+        });
+
+        closeCart.addEventListener('click', () => {
+            cartSidebar.classList.remove('open');
+            overlay.classList.remove('show');
+        });
+
+        overlay.addEventListener('click', () => {
+            cartSidebar.classList.remove('open');
+            overlay.classList.remove('show');
+        });
+
+        // روابط التصنيفات في الهيدر
+        navLinks.home.addEventListener('click', (e) => {
+            e.preventDefault();
+            showHomePage();
+        });
+
+        navLinks.bakhoor.addEventListener('click', (e) => {
+            e.preventDefault();
+            showBakhoorPage();
+        });
+
+        navLinks.perfumes.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPerfumesPage();
+        });
+
+        navLinks.kashmiri.addEventListener('click', (e) => {
+            e.preventDefault();
+            showKashmiriPage();
+        });
+
+        // زر إتمام الشراء
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            if (cart.length > 0) {
+                alert('تم إتمام الطلب بنجاح! شكراً لتسوقك معنا');
+                cart = [];
+                updateCart();
+                saveCart();
+                cartSidebar.classList.remove('open');
+                overlay.classList.remove('show');
+            } else {
+                alert('السلة فارغة');
+            }
+        });
+
+        // بدء الموقع بالصفحة الرئيسية
+        showHomePage();
+        updateCart();
+    </script>
+</body>
+</html>
